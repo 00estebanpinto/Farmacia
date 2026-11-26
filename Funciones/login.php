@@ -1,10 +1,10 @@
 <?php
 session_start();
-require_once "conexion.php";
+require_once __DIR__ . "/conexion.php";
 
 // Solo aceptar envíos del formulario
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: index.php");
+    header("Location: ../index.php");
     exit();
 }
 
@@ -12,12 +12,12 @@ $username = trim($_POST['username'] ?? "");
 $password = $_POST['password'] ?? "";
 
 if ($username === "" || $password === "") {
-    header("Location: index.php?error=1");
+    header("Location: ../index.php?error=2");
     exit();
 }
 
 // Buscar al usuario (consulta preparada)
-$sql  = "SELECT id_usuario, username, password_hash, rol
+$sql  = "SELECT id_usuario, username, password, rol
          FROM usuarios
          WHERE username = ?
          LIMIT 1";
@@ -33,8 +33,8 @@ $resultado = mysqli_stmt_get_result($stmt);
 $usuario   = mysqli_fetch_assoc($resultado);
 mysqli_stmt_close($stmt);
 
-// Verificar que exista y que la contraseña coincida con el hash
-if ($usuario && password_verify($password, $usuario['password_hash'])) {
+// Verificar que exista y que la contraseña coincida 
+if ($usuario && hash_equals($usuario['password'], $password)) {
 
     session_regenerate_id(true);
 
@@ -44,13 +44,13 @@ if ($usuario && password_verify($password, $usuario['password_hash'])) {
     $_SESSION['autenticado'] = true;
 
     if ($usuario['rol'] === 'Admin') {
-        header("Location: admin/index.php");
+        header("Location: ../admin/home.php");
     } else {
-        header("Location: home.php");
+        header("Location: ../home.php");
     }
     exit();
 
 } else {
-    header("Location: index.php?error=1");
+    header("Location: ../index.php?error=1");
     exit();
 }
