@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 
 ?>
@@ -8,6 +9,9 @@
         <title>MediPTY-Home</title>
     </head>
     <body>
+        <?php
+        include "include/header.php";
+        ?>
         <p>Under construction</p>
     <?php
         include "include/footer.php";
