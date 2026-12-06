@@ -18,7 +18,7 @@ if ($correo === "" || $password === "") {
 
 
 // Buscar al usuario por correo (consulta preparada)
-$sql  = "SELECT id_usuario, nombre, apellido, correo, password_hash, rol
+$sql  = "SELECT id_usuario, nombre, apellido, correo, password_hash, rol, telefono, direccion
          FROM usuarios
          WHERE correo = ?
          LIMIT 1";
@@ -45,6 +45,8 @@ if ($usuario && password_verify($password, $usuario['password_hash'])) {
     $_SESSION['apellido']    = $usuario['apellido'];
     $_SESSION['correo']      = $usuario['correo'];
     $_SESSION['rol']         = $usuario['rol'];
+    $_SESSION['telefono']    = $usuario['telefono'];
+    $_SESSION['direccion']   = $usuario['direccion'];
     $_SESSION['autenticado'] = true;
 
     if ($usuario['rol'] === 'Admin') {

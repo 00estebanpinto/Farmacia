@@ -1,0 +1,148 @@
+/* Páginas de acceso (login y registro) de MediPTY */
+:root {
+    --color-primario: #0b3b60;
+    --color-primario-hover: #082c48;
+    --color-fondo: #eef3f8;
+    --color-superficie: #ffffff;
+    --color-texto: #1f2d3a;
+    --color-texto-suave: #5b6b7a;
+    --color-borde: #c9d6e2;
+    --color-error-fondo: #fdecec;
+    --color-error-borde: #f1b5b5;
+    --color-error-texto: #9b1c1c;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.auth-pagina {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-tarjeta {
+    width: 100%;
+    max-width: 400px;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Franja azul con el nombre, igual que la barra del sitio */
+.auth-marca {
+    padding: 16px 24px;
+    background: var(--color-primario);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.auth-contenido {
+    padding: 24px;
+}
+
+.auth-contenido h1 {
+    margin: 0 0 20px;
+    font-size: 1.4rem;
+}
+
+/* Mensaje de error */
+.alerta {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    background: var(--color-error-fondo);
+    border: 1px solid var(--color-error-borde);
+    border-radius: 4px;
+    color: var(--color-error-texto);
+    font-size: 0.9rem;
+}
+
+/* Campos */
+.campo {
+    margin-bottom: 16px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.campo input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    font-size: 1rem;
+    color: inherit;
+    background: #ffffff;
+}
+
+.campo input:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 1px;
+    border-color: var(--color-primario);
+}
+
+/* Botones (sirven tanto para <button> como para <a>) */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid var(--color-primario);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 2px;
+}
+
+.btn-primario {
+    background: var(--color-primario);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background: var(--color-primario-hover);
+}
+
+.btn-secundario {
+    background: #ffffff;
+    color: var(--color-primario);
+}
+
+.btn-secundario:hover {
+    background: var(--color-fondo);
+}
+
+/* Bloque "¿No tienes cuenta?" */
+.auth-alterno {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.auth-alterno p {
+    margin: 0 0 12px;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}

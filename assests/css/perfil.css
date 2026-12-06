@@ -1,0 +1,120 @@
+/* Página "Mi perfil" de MediPTY */
+:root {
+    --color-primario: #0b3b60;
+    --color-fondo: #eef3f8;
+    --color-superficie: #ffffff;
+    --color-texto: #1f2d3a;
+    --color-texto-suave: #5b6b7a;
+    --color-borde: #c9d6e2;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.perfil-pagina {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* flex: 1 empuja el footer al fondo cuando hay poco contenido */
+.perfil-contenido {
+    flex: 1;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.perfil-tarjeta {
+    padding: 24px;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+}
+
+.perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.perfil-avatar {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primario);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.perfil-cabecera h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+/* Lista de datos: etiqueta arriba en móvil, en dos columnas en pantallas anchas */
+.perfil-datos {
+    margin: 0;
+}
+
+.dato {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.dato dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-texto-suave);
+}
+
+.dato dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.vacio {
+    color: var(--color-texto-suave);
+    font-style: italic;
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-primario);
+    border-radius: 4px;
+    color: var(--color-primario);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-volver:hover {
+    background: var(--color-fondo);
+}
+
+.btn-volver:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 2px;
+}
+
+@media (min-width: 600px) {
+    .dato {
+        grid-template-columns: 160px 1fr;
+        gap: 16px;
+        align-items: baseline;
+    }
+}

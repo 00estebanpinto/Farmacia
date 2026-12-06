@@ -16,13 +16,13 @@ $cantidadCarrito = (isset($_SESSION['carrito']) && is_array($_SESSION['carrito']
 <header class="header-principal">
     <div class="header-contenido">
 
-        <a class="logo" href="<?= BASE_URL ?>/home.php">MediPTY Farmacia</a>
+        <a class="logo" href="<?= BASE_URL ?>/lading_page.php">MediPTY Farmacia</a>
 
         <!-- Buscador: todavía sin funcionalidad. Cuando el catálogo exista,
              quitar el onsubmit y agregar action="catalogo.php" method="get" -->
         <form class="buscador" role="search" onsubmit="return false;">
             <input type="search" name="q"
-                   placeholder="Buscar medicamento por nombre o principio..."
+                   placeholder="Buscar medicamento..."
                    aria-label="Buscar medicamento">
         </form>
 
@@ -31,7 +31,7 @@ $cantidadCarrito = (isset($_SESSION['carrito']) && is_array($_SESSION['carrito']
             <!-- Selector de tema (RF04): se implementará después -->
             <button type="button" class="btn-tema">Modo Claro</button>
 
-            <?php if ($rol !== 'Admin'): ?>
+            <?php if ($autenticado && ($rol ?? '') !== 'Admin'): ?>
                 <a href="<?= BASE_URL ?>/carrito.php">Carrito (<?= $cantidadCarrito ?>)</a>
             <?php endif; ?>
 

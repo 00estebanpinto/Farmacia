@@ -1,0 +1,52 @@
+/* Footer de MediPTY. Usa los mismos colores que el header */
+:root {
+    --color-primario: #0b3b60;
+    --color-texto-footer: #ffffff;
+    --color-texto-footer-suave: rgba(255, 255, 255, 0.85);
+}
+
+/* El footer queda siempre al final de la ventana, aunque la página tenga poco contenido */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-principal {
+    margin-top: auto;
+    background: var(--color-primario);
+    color: var(--color-texto-footer);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+}
+
+.footer-copy {
+    margin: 0;
+    color: var(--color-texto-footer-suave);
+}
+
+.footer-enlace {
+    color: var(--color-texto-footer);
+    text-decoration: none;
+}
+
+.footer-enlace:hover {
+    text-decoration: underline;
+}
+
+.footer-enlace:focus-visible {
+    outline: 2px solid var(--color-texto-footer);
+    outline-offset: 2px;
+}

@@ -17,39 +17,60 @@ $error = (int)($_GET['error'] ?? 0);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MediPTY - Registro</title>
+    <link rel="stylesheet" href="/Projecto_final_web/Farmacia/assests/css/auth.css">
 </head>
-<body>
-    <h1>Crear cuenta</h1>
+<body class="auth-pagina">
+    <main class="auth-tarjeta">
+        <div class="auth-marca">MediPTY Farmacia</div>
 
-    <?php if (isset($mensajes[$error])): ?>
-        <p style="color:red;"><?= $mensajes[$error] ?></p>
-    <?php endif; ?>
+        <div class="auth-contenido">
+            <h1>Crear cuenta</h1>
 
-    <form action="Funciones/registro.php" method="POST">
-        <label>Nombre
-            <input type="text" name="nombre" maxlength="60" required>
-        </label><br>
-        <label>Apellido
-            <input type="text" name="apellido" maxlength="60" required>
-        </label><br>
-        <label>Teléfono
-            <input type="text" name="telefono" maxlength="15" required>
-        </label><br>
-        <label>Dirección
-            <input type="text" name="direccion" maxlength="100" required>
-        </label><br>
-        <label>Correo
-            <input type="email" name="correo" maxlength="120" required>
-        </label><br>
-        <label>Contraseña
-            <input type="password" name="password" minlength="8" required>
-        </label><br>
-        <label>Confirmar contraseña
-            <input type="password" name="password2" minlength="8" required>
-        </label><br>
-        <button type="submit">Registrarme</button>
-    </form>
+            <?php if (isset($mensajes[$error])): ?>
+                <p class="alerta" role="alert"><?= $mensajes[$error] ?></p>
+            <?php endif; ?>
 
-    <p>¿Ya tienes cuenta? <a href="index.php">Inicia sesión</a></p>
+            <form action="Funciones/registro.php" method="POST">
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="60" required>
+                </div>
+
+                <div class="campo">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" maxlength="60" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono</label>
+                    <input type="text" id="telefono" name="telefono" maxlength="15" required>
+                </div>
+
+                <div class="campo">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" name="direccion" maxlength="100" required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo</label>
+                    <input type="email" id="correo" name="correo" maxlength="120" required>
+                </div>
+
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" minlength="8" required>
+                </div>
+
+                <div class="campo">
+                    <label for="password2">Confirmar contraseña</label>
+                    <input type="password" id="password2" name="password2" minlength="8" required>
+                </div>
+
+                <button type="submit" class="btn btn-primario">Registrarme</button>
+            </form>
+
+            <p>¿Ya tienes cuenta? <a href="index.php">Inicia sesión</a></p>
+        </div>
+    </main>
 </body>
 </html>
