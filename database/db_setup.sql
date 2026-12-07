@@ -91,6 +91,9 @@ CREATE TABLE avisos (
     INDEX idx_avisos_vigencia (estado_activo, fecha_inicio, fecha_fin)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---7. Crear usuario admin para pruebas. Password es admin123
+--7. Crear usuarios de pruebas. Password de admin es admin123
+--                               Password de cliente es Cliente123*
+
 insert into usuarios(nombre,apellido,correo,password_hash,telefono,direccion,rol)VALUES
-('John','Fortnite','admin@gmail.com','$2y$10$Ybv8WKApT4GaH8Kub4/8Iucq75nGBdeZkEWxs/vJcUPWmfsZePT0W','-','-','Admin');
+('John','Fortnite','admin@medipty.com','$2y$10$Ybv8WKApT4GaH8Kub4/8Iucq75nGBdeZkEWxs/vJcUPWmfsZePT0W','-','-','Admin');
+('Cliente',      'Demo', 'cliente@medipty.com', '$2y$10$gKRNCIYu8HxFLqHPU4T9muqOfFEN1v1QU6N1H0G5XjcutDI63Pwke', 'Usuario');

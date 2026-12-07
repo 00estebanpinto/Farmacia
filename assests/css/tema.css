@@ -1,0 +1,35 @@
+/* Tema oscuro de MediPTY.
+   Sobrescribe las variables de color de los demás CSS.
+   Se usa html[data-tema="oscuro"] (más específico que :root) para que gane
+   sin importar el orden en que se carguen los archivos. */
+
+html[data-tema="oscuro"] {
+    color-scheme: dark;
+    --color-primario: #0f4c7a;
+    --color-fondo: #0f1720;
+    --color-superficie: #17212c;
+    --color-texto: #e6edf3;
+    --color-texto-suave: #9fb0c0;
+    --color-borde: #2c3a48;
+    --color-menu-fondo: #17212c;
+    --color-menu-texto: #e6edf3;
+    --color-menu-hover: #223142;
+    --color-menu-borde: #2c3a48;
+    --color-menu-secundario: #9fb0c0;
+}
+
+html[data-tema="oscuro"] body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* Elementos que usan el azul como color de texto necesitan uno más claro */
+html[data-tema="oscuro"] .btn-volver {
+    color: #9cc9ee;
+    border-color: #9cc9ee;
+}
+
+/* Marca la opción de tema que está activa en el menú */
+.cuenta-menu button[aria-current="true"]::before {
+    content: "\2713  ";
+}

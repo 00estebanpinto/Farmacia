@@ -53,6 +53,12 @@ if ($iniciales === '') {
             </dl>
 
             <a class="btn-volver" href="catalogo.php">Volver al catálogo</a>
+            <div class="perfil-reset">
+              <p>Si restableces el tema, el sitio vuelve al modo claro.</p>
+        <form method="post" action="Funciones/borrar_tema.php">
+        <button type="submit" class="btn-reset">Restablecer tema</button>
+    </form>
+</div>
         </section>
     </main>
 

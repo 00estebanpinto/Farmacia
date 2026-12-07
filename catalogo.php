@@ -6,7 +6,7 @@ session_start();
 
 <html>
     <head>
-        <title>MediPTY-Home</title>
+        <title>MediPTY-Catálogo</title>
     </head>
     <body>
         <?php

@@ -10,8 +10,17 @@ $nombreUsuario   = htmlspecialchars($_SESSION['nombre'] ?? '', ENT_QUOTES, 'UTF-
 $cantidadCarrito = (isset($_SESSION['carrito']) && is_array($_SESSION['carrito']))
     ? count($_SESSION['carrito'])
     : 0;
+
+// Tema elegido. Viene de una cookie, que el usuario puede modificar,
+// así que solo se acepta 'oscuro'; cualquier otro valor es 'claro'.
+$tema = (($_COOKIE['tema'] ?? '') === 'oscuro') ? 'oscuro' : 'claro';
+
+// Página actual, para volver a ella después de cambiar el tema
+$paginaActual = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '', ENT_QUOTES, 'UTF-8');
 ?>
 <link rel="stylesheet" href="<?= BASE_URL ?>/assests/css/header.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assests/css/tema.css">
+<script>document.documentElement.setAttribute('data-tema', '<?= $tema ?>');</script>
 
 <header class="header-principal">
     <div class="header-contenido">
@@ -28,8 +37,15 @@ $cantidadCarrito = (isset($_SESSION['carrito']) && is_array($_SESSION['carrito']
 
         <nav class="nav-header" aria-label="Navegación principal">
 
-            <!-- Selector de tema (RF04): se implementará después -->
-            <button type="button" class="btn-tema">Modo Claro</button>
+            <!-- Selector de tema (RF04): guarda la elección en una cookie -->
+            <details class="cuenta tema">
+                <summary>Tema</summary>
+                <form class="cuenta-menu" method="post" action="<?= BASE_URL ?>/Funciones/tema.php">
+                    <input type="hidden" name="volver" value="<?= $paginaActual ?>">
+                    <button type="submit" name="tema" value="claro"<?= $tema === 'claro' ? ' aria-current="true"' : '' ?>>Modo claro</button>
+                    <button type="submit" name="tema" value="oscuro"<?= $tema === 'oscuro' ? ' aria-current="true"' : '' ?>>Modo oscuro</button>
+                </form>
+            </details>
 
             <?php if ($autenticado && ($rol ?? '') !== 'Admin'): ?>
                 <a href="<?= BASE_URL ?>/carrito.php">Carrito (<?= $cantidadCarrito ?>)</a>
