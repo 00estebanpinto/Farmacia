@@ -1,8 +1,7 @@
--- =====================================================================
---  MediPTY — Datos demo de inventario (Módulo C)
+--  MediPTY — Datos demo de inventario
 --  Ejecutar DESPUÉS de database/db_setup.sql, sobre la base medipty.
 --  Agrega 8 categorías y 17 medicamentos (uno dado de baja como ejemplo).
--- =====================================================================
+
 USE medipty;
 
 INSERT INTO categorias (id_categoria, nombre, descripcion) VALUES
